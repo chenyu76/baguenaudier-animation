@@ -1,0 +1,41 @@
+name: Release web player
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - run: npm test
+      - run: npm run build
+
+      - name: Publish the offline player
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="build-$GITHUB_RUN_NUMBER"
+          if ! draft=$(gh release view "$tag" --json isDraft --jq .isDraft 2>/dev/null); then
+            gh release create "$tag" index.html \
+              --target "$GITHUB_SHA" \
+              --title "Nine Rings · Build $GITHUB_RUN_NUMBER" \
+              --notes "Download index.html and open it in a WebGL browser to play offline."
+          elif [[ "$draft" == true ]]; then
+            # A failed upload can leave a draft behind for the next attempt.
+            gh release upload "$tag" index.html --clobber
+            gh release edit "$tag" --draft=false
+          else
+            echo "$tag was already published."
+          fi

@@ -1,8 +1,8 @@
 # 九连环 · Nine Rings
 
-在仓库根目录用 Node.js 20 或更高版本运行 `npm run build`，再用支持 WebGL 的浏览器打开生成的 `index.html`。模型、动作和界面都在这个文件中，可离线观看。部署到静态网站时只需上传该文件。
+从 GitHub Releases 下载 `index.html`，用支持 WebGL 的浏览器打开即可离线观看。部署到静态网站时只需上传该文件。
 
-Run `npm run build` with Node.js 20 or later, then open the generated `index.html` in a WebGL browser. The entire interactive walkthrough works offline. To publish it on a static site, upload just that file.
+Download `index.html` from GitHub Releases and open it in a WebGL browser. The entire interactive walkthrough works offline. To publish it on a static site, upload just that file.
 
 ## 操作
 
@@ -19,9 +19,9 @@ Run `npm run build` with Node.js 20 or later, then open the generated `index.htm
 
 ## 构建与测试
 
-构建和测试只使用 Node.js 内置模块，无需安装依赖。测试可独立运行。Git 会忽略根目录的构建产物 `index.html`。
+在仓库根目录使用 Node.js 20 或更高版本运行以下命令。构建和测试只使用内置模块，无需安装依赖。测试可独立运行。Git 会忽略根目录的构建产物 `index.html`。
 
-Tests run directly from source. No package installation or network access is required.
+Use Node.js 20 or later. Tests run directly from source. No package installation or network access is required.
 
 ```sh
 npm run build
@@ -29,6 +29,10 @@ npm test
 ```
 
 也可以直接执行 `node scripts/build.js` 和 `node --test`。
+
+## 自动发布
+
+每次推送到 `main` 时，GitHub Actions 先运行测试，再构建网页。两步均成功后，工作流为本次推送的提交创建 `build-<运行编号>` Release，并上传 `index.html`。重新运行已发布的任务会保留原有 Release。
 
 ## 源码与数据
 
