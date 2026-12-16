@@ -30,7 +30,7 @@ jobs:
           if ! draft=$(gh release view "$tag" --json isDraft --jq .isDraft 2>/dev/null); then
             gh release create "$tag" index.html \
               --target "$GITHUB_SHA" \
-              --title "Nine Rings · Build $GITHUB_RUN_NUMBER" \
+              --title "Nine Rings. Build $GITHUB_RUN_NUMBER" \
               --notes "Download index.html and open it in a WebGL browser to play offline."
           elif [[ "$draft" == true ]]; then
             # A failed upload can leave a draft behind for the next attempt.

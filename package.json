@@ -1,9 +1,9 @@
 {
-  "name": "baguenaudier-web",
+  "name": "baguenaudier-walkthrough",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "An offline, interactive 3D walkthrough of the Nine Rings puzzle",
+  "description": "An interactive 3D walkthrough of the Baguenaudier puzzle",
   "engines": {
     "node": ">=20"
   },
