@@ -190,7 +190,7 @@ function updateProgress(force = false) {
   const stamp = clock(frame);
   if ($("time").textContent !== stamp) $("time").textContent = stamp;
   timeline.value = frame;
-  timeline.parentElement.style.setProperty("--pos", (100 * frame) / last + "%");
+  timeline.style.setProperty("--pos", (100 * frame) / last + "%");
   timeline.setAttribute("aria-valuetext", stamp + " · " + stepText(current));
 }
 

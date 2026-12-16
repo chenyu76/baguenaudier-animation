@@ -23,6 +23,11 @@
       </symbol>
       <symbol id="prevIcon" viewBox="0 0 24 24"><path d="M5 5V19M19 5L9 12L19 19Z" /></symbol>
       <symbol id="nextIcon" viewBox="0 0 24 24"><path d="M19 5V19M5 5L15 12L5 19Z" /></symbol>
+      <symbol id="loopIcon" viewBox="0 0 24 24">
+        <path d="M3 11V9a4 4 0 0 1 4-4h13l-3-3m3 3-3 3M21 13v2a4 4 0 0 1-4 4H4l3 3m-3-3 3-3" />
+      </symbol>
+      <symbol id="minusIcon" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+      <symbol id="plusIcon" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></symbol>
       <symbol id="resetIcon" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7" /></symbol>
       <symbol id="focusIcon" viewBox="0 0 24 24">
         <path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5" />
@@ -71,10 +76,10 @@
           </div>
           <div class="zoom">
             <button id="minus" data-label="minus">
-              <svg><path d="M5 12h14" /></svg>
+              <svg><use href="#minusIcon" /></svg>
             </button>
             <button id="plus" data-label="plus">
-              <svg><path d="M5 12h14M12 5v14" /></svg>
+              <svg><use href="#plusIcon" /></svg>
             </button>
           </div>
           <p id="error" hidden></p>
@@ -103,11 +108,7 @@
             </div>
             <div class="options">
               <button id="loop" aria-pressed="false" data-label="loop">
-                <svg>
-                  <path
-                    d="M3 11V9a4 4 0 0 1 4-4h13l-3-3m3 3-3 3M21 13v2a4 4 0 0 1-4 4H4l3 3m-3-3 3-3"
-                  />
-                </svg>
+                <svg><use href="#loopIcon" /></svg>
               </button>
               <select id="speed" data-label="speed">
                 <option value=".25">0.25×</option>
