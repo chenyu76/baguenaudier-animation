@@ -1,0 +1,14 @@
+{
+  "name": "baguenaudier-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An offline, interactive 3D walkthrough of the Nine Rings puzzle",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test"
+  }
+}
