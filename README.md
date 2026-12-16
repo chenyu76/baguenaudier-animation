@@ -2,7 +2,7 @@
 
 A web-based 3D interactive animation showing the whole process of solving the Baguenaudier puzzle.
 
-[Open the web page]()
+[Open the web page](https://chenyu76.github.io/program/baguenaudier-animation/)
 
 ## Build
 
