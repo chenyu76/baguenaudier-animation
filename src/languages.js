@@ -15,7 +15,7 @@ const messages = {
   reassemble: ["Reassemble", "合回"],
   solved: ["Solved", "全部解开"],
   reassembled: ["Reassembled", "全部合回"],
-  language: ["中文", "English"],
+  language: ["中文", "EN"],
   player: ["Animation player", "动画播放器"],
   model: ["Nine Rings 3D model. Drag to rotate.", "九连环立体模型，可拖动旋转"],
   step: ["Step", "第"],

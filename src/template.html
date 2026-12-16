@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#111111" />
     <title>Nine Rings</title>
     <style>
       {{STYLE}}
@@ -31,52 +32,39 @@
         <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" />
       </symbol>
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
-      <symbol id="listIcon" viewBox="0 0 24 24">
-        <path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1" />
-      </symbol>
     </svg>
-    <header>
-      <svg class="logo" viewBox="0 0 56 36" aria-hidden="true">
-        <g transform="rotate(-31 28 18)" stroke-width="3.3">
-          <ellipse cx="16" cy="12" rx="10" ry="14" />
-          <ellipse cx="28" cy="18" rx="10" ry="14" />
-          <ellipse cx="40" cy="24" rx="10" ry="14" />
-        </g>
-      </svg>
-      <h1 data-text="name"></h1>
-      <span class="sub" data-text="subtitle"></span>
-      <div class="direction" role="group" data-label="direction">
-        <button id="solve" data-text="solve"></button>
-        <button id="reassemble" data-text="reassemble"></button>
-      </div>
-      <button id="language" data-text="language"></button>
-    </header>
     <main>
       <section class="player" data-label="player">
         <div class="stage">
-          <canvas id="view" data-label="model"></canvas>
-          <div class="info">
-            <div>
-              <span data-text="step"></span>
-              <strong id="step">1</strong>
-              /
-              <span id="total"></span>
-              <span data-text="stepSuffix"></span>
+          <div class="toolbar">
+            <div class="direction" role="group" data-label="direction">
+              <button id="solve" data-text="solve"></button>
+              <button id="reassemble" data-text="reassemble"></button>
             </div>
-            <h2>
-              <i class="ring" id="marker"></i>
-              <span id="action"></span>
-            </h2>
+            <div class="info">
+              <div>
+                <span data-text="step"></span>
+                <strong id="step">1</strong>
+                /
+                <span id="total"></span>
+                <span data-text="stepSuffix"></span>
+              </div>
+              <h2>
+                <i class="ring" id="marker"></i>
+                <span id="action"></span>
+              </h2>
+            </div>
+            <div class="tools">
+              <button id="focus" data-label="follow" aria-pressed="false">
+                <svg><use href="#focusIcon" /></svg>
+                <span data-text="focus"></span>
+              </button>
+              <button id="reset" data-label="reset">
+                <svg><use href="#resetIcon" /></svg>
+              </button>
+            </div>
           </div>
-          <div class="tools">
-            <button id="focus" data-label="follow" aria-pressed="false">
-              <svg><use href="#focusIcon" /></svg>
-              <span data-text="focus"></span>
-            </button>
-            <button id="reset" data-label="reset">
-              <svg><use href="#resetIcon" /></svg>
-            </button>
-          </div>
+          <canvas id="view" data-label="model"></canvas>
           <div class="hint">
             <span data-text="rotate"></span>
             <span id="gesture" data-text="pinch" hidden></span>
@@ -138,11 +126,12 @@
         </div>
       </section>
       <aside>
-        <div class="asideTop">
-          <h2>
-            <svg><use href="#listIcon" /></svg>
-            <span data-text="steps"></span>
-          </h2>
+        <div class="asideHeading">
+          <h1 data-text="name"></h1>
+          <button id="language" data-text="language"></button>
+        </div>
+        <div class="asideHeading">
+          <h2 data-text="steps"></h2>
           <select id="filter" data-label="filter">
             <option value="0" data-text="all"></option>
           </select>

@@ -39,7 +39,7 @@ function cameraProjection(view, orbit, data, poses, move, frame) {
   const [mx, spanX] = limits(right),
     [my, spanY] = limits(up);
   const project = (axis) => axis.reduce((a, b, i) => a + b * track[i], 0);
-  const available = height - Math.min(height * 0.21, w < 570 ? 104 : 124);
+  const available = height * 0.88;
   const scale =
     zoom *
     (focused
@@ -48,10 +48,7 @@ function cameraProjection(view, orbit, data, poses, move, frame) {
   return {
     basis: [...right, ...up, ...front],
     scale: [(2 * scale) / w, (2 * scale) / height],
-    center: [
-      focused ? project(right) : mx,
-      (focused ? project(up) : my) + Math.min(13, height * 0.035) / scale,
-    ],
+    center: focused ? [project(right), project(up)] : [mx, my],
   };
 }
 
